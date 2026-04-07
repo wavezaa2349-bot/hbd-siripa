@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎂</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.page {
+  display: none;
+  padding: 50px;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 40px;
+  color: white;
+}
+
+p {
+  color: white;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #ff6b81;
+  color: white;
+}
+
+img {
+  width: 300px;
+  border-radius: 15px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+img:hover {
+  transform: scale(1.1);
+}
+
+/* กล่องข้อความ */
+.text-box {
+  background: rgba(255,255,255,0.2);
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  margin: auto;
+  max-width: 600px;
+}
+
+/* พิมพ์ */
+#typingText {
+  font-size: 18px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* หัวใจ */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="happy.mp3" type="audio/mpeg">
+</audio>
+
+<!-- หน้า 1 -->
+<div class="page active" id="page1">
+  <h1>🎉 HAPPY BIRTHDAY 🎂</h1>
+  <button onclick="startAll()">ลองกดดูสิ</button>
+</div>
+
+<!-- หน้า 2 -->
+<div class="page" id="page2">
+  <h1>💖 คำอวยพร 💖</h1>
+
+  <div class="text-box">
+    <p id="typingText"></p>
+  </div>
+
+  <button onclick="nextPage(3)">หน้าถัดไป</button>
+</div>
+
+<!-- หน้า 3 -->
+<div class="page" id="page3">
+  <h1>📸 ความทรงจำ</h1>
+  <p>รูปนี้โคตรดีเลยว่ะ ❤️</p>
+
+  <img src="IMG_1746.JPG">
+
+  <br>
+  <button onclick="nextPage(4)">ต่อไป</button>
+</div>
+
+<!-- หน้า 4 -->
+<div class="page" id="page4">
+  <h1>💙ขอบคุณที่อยู่ด้วยกันมาตลอด💙</h1>
+  <p>
+  และตลอดเวลาที่ผ่านมา
+  ถ้าเคยทำอะไรผิดหรือทำให้คุณเสียความรู้สึก
+  ผมอยากขอโทษคุณทุกอย่างเลย</p>
+</div>
+
+<script>
+function nextPage(pageNumber) {
+  let pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + pageNumber).classList.add('active');
+}
+
+// ข้อความ
+const message = `สุขสันต์วันเกิดนะคุณ 🎂
+
+วันนี้เป็นอีกหนึ่งวันที่สำคัญของคุณเลย  
+ผมอยากให้คุณมีความสุขมากๆ ในทุกๆช่วงเวลาของวันนี้  
+และรวมไปถึงทุกๆวันหลังจากนี้ด้วย  
+ขอให้ปีนี้เป็นปีที่ดีสำหรับคุณ  
+เจอแต่เรื่องดีๆ คนดีๆ  
+และมีแต่สิ่งที่ทำให้คุณยิ้มได้มากขึ้นในทุกวัน  
+
+ขอบคุณที่เป็นส่วนหนึ่งในชีวิตผม  
+ขอให้ทุกความฝันเป็นจริงทั้งหมดเลย ✨`;
+
+// พิมพ์ทีละคำ
+let i = 0;
+function typeEffect() {
+  if (i < message.length) {
+    document.getElementById("typingText").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeEffect, 60);
+  }
+}
+
+// เริ่มทั้งหมด
+function startAll() {
+  document.getElementById("bgMusic").play();
+  nextPage(2);
+  setTimeout(typeEffect, 500);
+}
+
+// หัวใจลอย
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (20 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
